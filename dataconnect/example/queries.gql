@@ -1,0 +1,33 @@
+mutation createUser @auth(level: USER) {
+  user_insert(data: {
+    displayName: "New User"
+  })
+}
+
+query listPublicMovieLists @auth(level: PUBLIC) {
+  movieLists(where: {isPublic: {eq: true}}) {
+    id
+    name
+    description
+  }
+}
+
+mutation addMovieToList {
+  movieListEntry_insert(data: {
+    movieId: "some-movie-id",
+    movieListId: "some-list-id",
+    position: 1
+  })
+}
+
+query listMyWatches @auth(level: USER) {
+  watches(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    movie {
+      title
+      year
+    }
+    watchDate
+    location
+  }
+}
